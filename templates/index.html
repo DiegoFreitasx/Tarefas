@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+     <head>
+        <title>Gerenciador de Atividades</title>
+     </head>
+     <body>
+      <h1>Adicionar nova atividade</h1>
+      <form action="/create" method="POST">
+            <input type="text" name="description" required>
+            <button type="submit">Criar Atividade</button>
+      </form>
+        <h1>Lista de Atividades</h1>
+        <ul>
+            {% for task in tasks %}
+            <li>
+                <form action="/update/{{ task.id }}" method="POST" style="display: inline;">
+                  <input type="text" name="description" value="{{ task.description }}">
+                  <button type="submit">Atualizar</button>
+                </form>
+
+
+               <form action="/delete/{{ task.id }}" method="POST" style="display: inline;">
+                  <button type="submit">Excluir</button>
+               </form>
+            </li>
+            {% endfor %}
+        </ul>
+     </body>
+
+</html>
